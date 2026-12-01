@@ -1,0 +1,91 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Student Registration</title>
+
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        background-color: #f0f0f0;
+        font-family: Arial, sans-serif;
+    }
+
+    form {
+        background-color: white;
+        margin-top: 100px;
+        width: 220px;
+        padding: 25px 15px;
+        border-radius: 15px;
+    }
+
+    input {
+        max-width: 115px;
+    }
+
+    #age {
+        margin-left: 35px;
+        padding: 0 35px;
+    }
+
+    button {
+        padding: 7px 12px;
+        cursor: pointer;
+    }
+</style>
+
+</head><body><form id="registerForm">
+
+    <label for="first_name">First Name:</label>
+    <input type="text" id="first_name" required>
+
+    <br><br>
+
+    <label for="last_name">Last Name:</label>
+    <input type="text" id="last_name" required>
+
+    <br><br>
+
+    <label for="age">Age:</label>
+    <select name="age" id="age"></select>
+
+    <br><br>
+
+    <label>Gender:</label>
+
+    <label for="male">Male</label>
+    <input type="radio" id="male" name="gender" value="Male">
+
+    <label for="female">Female</label>
+    <input type="radio" id="female" name="gender" value="Female">
+
+    <br><br>
+
+    <button type="submit">Register</button>
+
+</form>
+
+<script>
+    const age = document.querySelector("#age");
+
+    let x = 18;
+
+    for (let i = 0; i < 73; i++) {
+        age.insertAdjacentHTML(
+            "beforeend",
+            `<option value="${x}">${x}</option>`
+        );
+
+        x++;
+    }
+
+    const form = document.querySelector("#registerForm");
+
+    form.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        alert("Registration completed successfully!");
+    });
+</script>
+
+</body>
+</html>
